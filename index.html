@@ -275,17 +275,44 @@ figcaption .idx{font-family:var(--mono);font-size:.68rem;color:var(--red-hot);le
 /* services */
 .services{padding:6rem 0 2rem}
 .svc-list{margin-top:2.5rem;border-top:1px solid var(--line)}
-.svc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem 1.5rem;padding:2rem .25rem;border-bottom:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+.svc-item{border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem 1.5rem;padding:2rem .25rem;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+button.svc{width:100%;text-align:left;cursor:pointer}
 .svc::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:-1}
-.svc:hover{color:#0a0a0a}
-.svc:hover::before{transform:translateY(0)}
-.svc .svc-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(2rem,7vw,4.6rem);line-height:.95}
-.svc .svc-desc{grid-column:1;color:var(--grey);line-height:1.6;max-width:30rem;font-size:.95rem;transition:color .35s}
-.svc:hover .svc-desc{color:#3d3b37}
-.svc .price{grid-row:1/3;grid-column:2;font-family:var(--anton);font-size:clamp(2.4rem,8vw,5.4rem);line-height:.9;color:var(--red)}
+.svc:hover,.svc-head[aria-expanded="true"]{color:#0a0a0a}
+.svc:hover::before,.svc-head[aria-expanded="true"]::before{transform:translateY(0)}
+.svc:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.svc .svc-name{grid-column:1;font-family:var(--anton);text-transform:uppercase;font-size:clamp(2rem,7vw,4.6rem);line-height:.95}
+.svc .svc-desc{grid-column:1;display:block;color:var(--grey);line-height:1.6;max-width:30rem;font-size:.95rem;transition:color .35s}
+.svc:hover .svc-desc,.svc-head[aria-expanded="true"] .svc-desc{color:#3d3b37}
+.svc .price{grid-row:1/4;grid-column:2;font-family:var(--anton);font-size:clamp(2.4rem,8vw,5.4rem);line-height:.9;color:var(--red)}
+.svc-static .price{grid-row:1/3}
 .svc .price small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--grey);text-align:right;margin-top:.5rem;text-transform:uppercase;transition:color .35s}
-.svc:hover .price small{color:#3d3b37}
+.svc:hover .price small,.svc-head[aria-expanded="true"] .price small{color:#3d3b37}
 .svc .price.word{font-size:clamp(1.9rem,6.5vw,4.4rem);text-align:right}
+.svc-tap{grid-column:1;display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red-hot);transition:color .35s}
+.svc:hover .svc-tap,.svc-head[aria-expanded="true"] .svc-tap{color:var(--red)}
+.svc-icon{font-family:var(--anton);font-size:1.2rem;line-height:1;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.svc-head[aria-expanded="true"] .svc-icon{transform:rotate(45deg)}
+.svc-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1),visibility 0s linear .65s}
+.svc-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1)}
+.svc-panel-inner{overflow:hidden;min-height:0}
+.price-list{padding:0 .25rem 2rem}
+.price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem 1.5rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.price-row .p-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(1.35rem,4.5vw,2.2rem);line-height:1}
+.price-row .p-tag{display:inline-block;vertical-align:middle;margin-left:.7rem;padding:.32rem .55rem;border:1px solid var(--red);color:var(--red-hot);font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.price-row .p-detail{grid-column:1;color:var(--grey);line-height:1.6;font-size:.92rem;max-width:32rem}
+.price-row .p-detail b{color:var(--ink);font-weight:600}
+.price-row .p-price{grid-row:1/3;grid-column:2;font-family:var(--anton);font-size:clamp(1.9rem,6vw,3.2rem);line-height:.9;color:var(--red);text-align:right}
+.price-row .p-price small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--grey);margin-top:.45rem;text-transform:uppercase}
+.tour-points{padding:0 .25rem 2rem}
+.tour-point{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.4rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.tour-point .n{font-family:var(--mono);font-size:.68rem;color:var(--red);padding-top:.45rem}
+.tour-point .t-name{font-family:var(--anton);text-transform:uppercase;font-size:clamp(1.35rem,4.5vw,2.2rem);line-height:1}
+.tour-point .t-detail{grid-column:2;color:var(--grey);line-height:1.65;font-size:.95rem;max-width:36rem}
+.tour-point .t-detail a{color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:.1rem}
+.tour-point .t-detail a:hover{color:var(--red-hot)}
+@media(max-width:640px){.svc .price small{max-width:8rem;margin-left:auto;line-height:1.7}}
 .svc-note{margin-top:1.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);display:flex;flex-wrap:wrap;gap:.5rem 2rem}
 .svc-note b{color:var(--red)}
 
@@ -661,28 +688,99 @@ footer a:hover{color:var(--ink)}
     <span class="line-mask"><span data-line class="outline">Shoot<span class="red" style="-webkit-text-stroke:0">.</span></span></span>
   </h2>
   <div class="svc-list">
-    <div class="svc reveal">
-      <div class="svc-name">Reel</div>
-      <p class="svc-desc">A vertical cut built for the feed — shot, edited, and ready to post. Shows, games, events.</p>
-      <div class="price">$150<small>Per reel</small></div>
+    <div class="svc-item reveal">
+      <button class="svc svc-head" type="button" data-svc-toggle aria-expanded="false" aria-controls="svc-reel-panel">
+        <span class="svc-name">Reel</span>
+        <span class="svc-desc">A vertical cut built for the feed — shot, edited, and ready to post. Shows, games, events. Packages available.</span>
+        <span class="svc-tap"><span class="svc-icon" aria-hidden="true">+</span><span class="svc-tap-label">Tap for packages</span></span>
+        <span class="price">$150<small>Per reel</small></span>
+      </button>
+      <div class="svc-panel" id="svc-reel-panel" aria-hidden="true">
+        <div class="svc-panel-inner">
+          <div class="price-list" aria-label="Reel packages">
+            <div class="price-row">
+              <div class="p-name">Single Reel</div>
+              <p class="p-detail">One vertical cut — shot, edited, and ready to post.</p>
+              <div class="p-price">$150<small>Per reel</small></div>
+            </div>
+            <div class="price-row">
+              <div class="p-name">3-Reel Package<span class="p-tag">Best value</span></div>
+              <p class="p-detail">Three vertical cuts for the moments that need more than one post. <b>Saves $200</b> vs. three singles.</p>
+              <div class="p-price">$250<small>For 3 reels</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="svc reveal">
-      <div class="svc-name">Photoshoot</div>
-      <p class="svc-desc">Portraits, grads, media days, brand work. Full edited gallery delivered fast.</p>
-      <div class="price">$200<small>Per shoot</small></div>
+    <div class="svc-item reveal">
+      <button class="svc svc-head" type="button" data-svc-toggle aria-expanded="false" aria-controls="svc-photoshoot-panel">
+        <span class="svc-name">Photoshoot</span>
+        <span class="svc-desc">Grads, weddings, sports games, and individual athlete coverage. Pricing depends on the shoot — tap to see it.</span>
+        <span class="svc-tap"><span class="svc-icon" aria-hidden="true">+</span><span class="svc-tap-label">Tap for pricing</span></span>
+        <span class="price word">Varies<small>By shoot type</small></span>
+      </button>
+      <div class="svc-panel" id="svc-photoshoot-panel" aria-hidden="true">
+        <div class="svc-panel-inner">
+          <div class="price-list" aria-label="Photoshoot pricing">
+            <div class="price-row">
+              <div class="p-name">Grad Shoots</div>
+              <div class="p-price">$200<small>Per shoot</small></div>
+            </div>
+            <div class="price-row">
+              <div class="p-name">Weddings</div>
+              <div class="p-price">$300<small>Per wedding</small></div>
+            </div>
+            <div class="price-row">
+              <div class="p-name">Sports Game</div>
+              <div class="p-price">$150<small>Per game</small></div>
+            </div>
+            <div class="price-row">
+              <div class="p-name">Individual Athletes</div>
+              <p class="p-detail"><b>Minimum 3 athletes.</b> Pay before the game, with a <b>guaranteed 24-hour turnaround</b>.</p>
+              <div class="p-price">$30<small>Per athlete</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="svc reveal">
-      <div class="svc-name">Music Video</div>
-      <p class="svc-desc">Concept to final cut. Performance, narrative, run-and-gun — shot on the A7R V in 4K.</p>
-      <div class="price">$350<small>Per video</small></div>
+    <div class="svc-item reveal">
+      <div class="svc svc-static">
+        <div class="svc-name">Music Video</div>
+        <p class="svc-desc">Concept to final cut. Performance, narrative, run-and-gun — shot on the A7R V in 4K.</p>
+        <div class="price">$350<small>Per video</small></div>
+      </div>
     </div>
-    <div class="svc reveal">
-      <div class="svc-name">Touring</div>
-      <p class="svc-desc">Photo + video on the road — shows, backstage, and content for the whole run. Single dates, festival runs, or the full tour. I work with tour budgets: tell me the run and the number, and we&rsquo;ll build the coverage around it.</p>
-      <div class="price word">Custom<small>Built around your tour budget</small></div>
+    <div class="svc-item reveal">
+      <button class="svc svc-head" type="button" data-svc-toggle aria-expanded="false" aria-controls="svc-touring-panel">
+        <span class="svc-name">Touring</span>
+        <span class="svc-desc">Photo + video on the road — single dates, festival runs, or the full tour. I come with all my own equipment, backed by a high-quality team through Odd Collective, and I work with tour budgets.</span>
+        <span class="svc-tap"><span class="svc-icon" aria-hidden="true">+</span><span class="svc-tap-label">Tap for what&rsquo;s included</span></span>
+        <span class="price word">Custom<small>Built around your tour budget</small></span>
+      </button>
+      <div class="svc-panel" id="svc-touring-panel" aria-hidden="true">
+        <div class="svc-panel-inner">
+          <div class="tour-points" aria-label="What touring coverage includes">
+            <div class="tour-point">
+              <span class="n">01</span>
+              <div class="t-name">All My Own Equipment</div>
+              <p class="t-detail">I come with all my own equipment — photo and video ready from load-in, nothing for you to rent or source on the road.</p>
+            </div>
+            <div class="tour-point">
+              <span class="n">02</span>
+              <div class="t-name">Odd Collective Team</div>
+              <p class="t-detail">I&rsquo;m backed by a high-quality team through <a href="https://www.instagram.com/oddcollectivemag/" target="_blank" rel="noopener">Odd Collective (@oddcollectivemag)</a> — coverage that can scale up for bigger dates, festival runs, and full tours.</p>
+            </div>
+            <div class="tour-point">
+              <span class="n">03</span>
+              <div class="t-name">Built Around Your Budget</div>
+              <p class="t-detail">Shows, backstage, and content for the whole run, priced to the tour — not one flat rate. Tell me the run and the number, and we&rsquo;ll build the coverage around it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <p class="svc-note reveal"><span><b>50%</b> deposit locks your date</span><span>Touring priced to the run — no one flat rate</span><span>DMV based, travels</span></p>
+  <p class="svc-note reveal"><span><b>50%</b> deposit locks your date</span><span>Tap a service to see full pricing</span><span>DMV based, travels</span></p>
 </section>
 
 <!-- BOOKING -->
@@ -921,6 +1019,23 @@ footer a:hover{color:var(--ink)}
       }, reduced ? 0 : 800);
     });
   }
+
+  /* ---------- services expand / collapse ---------- */
+  document.querySelectorAll("[data-svc-toggle]").forEach(function(toggle){
+    var panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!panel) return;
+    var label = toggle.querySelector(".svc-tap-label");
+    var closedLabel = label ? label.textContent : "";
+    toggle.addEventListener("click", function(){
+      var open = panel.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (label) label.textContent = open ? "Tap to close" : closedLabel;
+      window.setTimeout(function(){
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, reduced ? 0 : 700);
+    });
+  });
 
   /* ---------- lightbox ---------- */
   var shots = Array.prototype.slice.call(document.querySelectorAll("figure.shot"));
